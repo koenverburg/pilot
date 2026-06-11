@@ -33,6 +33,14 @@ func NewBackend(config *BackendConfig) (Backend, error) {
 		b.SetHeartbeatTimeout(heartbeatTimeout)
 		return b, nil
 
+	case BackendTypeCodex:
+		b := NewCodexBackend(config.Codex)
+		b.SetHeartbeatTimeout(heartbeatTimeout)
+		// Provider routing: inject CODEX_API_KEY when APIAuthToken set
+		b.SetProviderEnv(config.APIBaseURL, config.APIAuthToken, config.DefaultModel)
+		b.SetSubprocessLimits(config.SubprocessLimits)
+		return b, nil
+
 	case BackendTypeAnthropicAPI:
 		return NewAnthropicBackend(config), nil
 

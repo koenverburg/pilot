@@ -257,6 +257,9 @@ type BackendConfig struct {
 	// QwenCode contains Qwen Code specific settings
 	QwenCode *QwenCodeConfig `yaml:"qwen_code,omitempty"`
 
+	// Codex contains Codex CLI backend settings
+	Codex *CodexConfig `yaml:"codex,omitempty"`
+
 	// OpenAI contains OpenAI-compatible direct HTTP backend settings
 	OpenAI *OpenAIConfig `yaml:"openai,omitempty"`
 
@@ -926,4 +929,48 @@ const (
 	BackendTypeClaudeCode = "claude-code"
 	BackendTypeOpenCode   = "opencode"
 	BackendTypeQwenCode   = "qwen-code"
+<<<<<<< HEAD
 )
+=======
+	BackendTypeDroidExec  = "droid-exec"
+	BackendTypeCodex      = "codex"
+)
+
+// DroidConfig contains configuration for the Factory Droid CLI backend.
+// Mirrors ClaudeCodeConfig where applicable.
+type DroidConfig struct {
+	// Command is the path to the droid CLI (default: "droid")
+	Command string `yaml:"command,omitempty"`
+
+	// ExtraArgs are additional arguments to pass to the CLI
+	ExtraArgs []string `yaml:"extra_args,omitempty"`
+
+	// InputFormat controls the CLI input/output format. Default: "stream-json"
+	InputFormat string `yaml:"input_format,omitempty"`
+
+	// UseSessionResume enables passing --session-id for resuming sessions.
+	UseSessionResume bool `yaml:"use_session_resume,omitempty"`
+
+	// AllowedTools enables specific tools for execution (maps to --enabled-tools)
+	AllowedTools []string `yaml:"allowed_tools,omitempty"`
+
+	// DisabledTools disables tools from the allowed set (maps to --disabled-tools)
+	DisabledTools []string `yaml:"disabled_tools,omitempty"`
+
+	// Disable1MContext opts out of 1M context (if supported)
+	Disable1MContext bool `yaml:"disable_1m_context,omitempty"`
+
+	// MaxOutputTokens sets an upper bound for generated tokens (env var or flag)
+	MaxOutputTokens int `yaml:"max_output_tokens,omitempty"`
+}
+
+// CodexConfig contains configuration for Codex CLI backend.
+type CodexConfig struct {
+	Command   string   `yaml:"command,omitempty"`
+	ExtraArgs []string `yaml:"extra_args,omitempty"`
+	// UseJSON instructs codex exec to print JSONL events with --json
+	UseJSON bool `yaml:"use_json,omitempty"`
+	// UseSessionResume enables resuming sessions via `codex exec resume <id>`
+	UseSessionResume bool `yaml:"use_session_resume,omitempty"`
+}
+>>>>>>> 5c8fc5d (feat(executor): add codex CLI backend and tests)
